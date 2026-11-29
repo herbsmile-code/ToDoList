@@ -3712,10 +3712,8 @@
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-        // Keep active subscriptions first without changing the stored order.
-        const isEnded = sub => !sub.isActive ||
-          Boolean(sub.expiryDate && new Date(`${sub.expiryDate}T00:00:00`) < today);
-        subs.sort((a, b) => Number(isEnded(a)) - Number(isEnded(b)));
+        // Match the displayed status: subscribed first, paused last.
+        subs.sort((a, b) => Number(Boolean(b.isActive)) - Number(Boolean(a.isActive)));
 
         grid.innerHTML = subs.map(sub => {
           const payDay = Math.min(31, Math.max(1, Number(sub.payDay) || 1));
