@@ -3712,6 +3712,11 @@
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
+        // Keep active subscriptions first without changing the stored order.
+        const isEnded = sub => !sub.isActive ||
+          Boolean(sub.expiryDate && new Date(`${sub.expiryDate}T00:00:00`) < today);
+        subs.sort((a, b) => Number(isEnded(a)) - Number(isEnded(b)));
+
         grid.innerHTML = subs.map(sub => {
           const payDay = Math.min(31, Math.max(1, Number(sub.payDay) || 1));
           let targetDate = new Date(today.getFullYear(), today.getMonth(), payDay);
@@ -3726,7 +3731,7 @@
           // 만료일 (약정 종료일) 계산
           let expiryHtml = '';
           if (sub.expiryDate) {
-            const expDate = new Date(sub.expiryDate);
+            const expDate = new Date(`${sub.expiryDate}T00:00:00`);
             const expDiff = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
             const expDdayText = expDiff < 0 ? '만료됨 ⚠️' : (expDiff === 0 ? '오늘 만료! 🚨' : `D-${expDiff}`);
             const expUrgent = expDiff <= 7 && expDiff >= 0;
