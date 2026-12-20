@@ -3374,6 +3374,7 @@
       const subsTabPanel = document.getElementById('ledger-tab-subscriptions');
       const subBtns = document.querySelectorAll('.ledger-subtab-btn');
       const openLedgerBtn = document.getElementById('btn-open-ledger-upload');
+      const openSummaryBtn = document.getElementById('btn-open-ledger-summary-import');
       const openSubBtn = document.getElementById('btn-open-subscription-modal');
       const subtabSubsBadge = document.getElementById('subtab-subs-count-badge');
 
@@ -3394,6 +3395,7 @@
         if (budgetTabPanel) budgetTabPanel.style.display = 'none';
         if (subsTabPanel) subsTabPanel.style.display = 'flex';
         if (openLedgerBtn) openLedgerBtn.style.display = 'none';
+        if (openSummaryBtn) openSummaryBtn.style.display = 'none';
         if (openSubBtn) openSubBtn.style.display = 'inline-flex';
         this.renderSubscriptions();
         return;
@@ -3402,6 +3404,7 @@
       if (budgetTabPanel) budgetTabPanel.style.display = 'flex';
       if (subsTabPanel) subsTabPanel.style.display = 'none';
       if (openLedgerBtn) openLedgerBtn.style.display = LocalSyncProtocol.clientKind() === 'mobile' ? 'none' : 'inline-flex';
+      if (openSummaryBtn) openSummaryBtn.style.display = openLedgerBtn ? openLedgerBtn.style.display : 'none';
       if (openSubBtn) openSubBtn.style.display = 'none';
 
       // Viewing a device must never recalculate synced totals from its local-only bank files.
@@ -3413,14 +3416,20 @@
         }
         this.ledgerMonthInitialized = true;
       }
-      const targetMonth = store.selectedLedgerMonth || 7;
+      const targetMonth = store.selectedLedgerMonth ?? 7;
       const monthStatus = document.getElementById('ledger-month-data-status');
       if (monthStatus) {
-        monthStatus.textContent = availableMonths.includes(targetMonth) ? '' : availableMonths.length
+        monthStatus.textContent = targetMonth === 0 ? '' : availableMonths.includes(targetMonth) ? '' : availableMonths.length
           ? `${targetMonth}월에는 저장된 내역이 없습니다. 내역이 있는 월: ${availableMonths.join(', ')}월. 월 버튼으로 선택해 주세요.`
           : '동기화된 월별 가계부 내역이 아직 없습니다. PC의 저장 상태와 상단 동기화 상태를 확인해 주세요.';
         if (LocalSyncProtocol.clientKind() === 'mobile') monthStatus.textContent = '가계부 금액은 PC 웹 기준으로 자동 동기화됩니다. ' + monthStatus.textContent;
         monthStatus.hidden = !monthStatus.textContent;
+      }
+      if (window.LedgerSummaryData && window.LedgerSummaryView) {
+        const view = targetMonth === 0 ? window.LedgerSummaryData.viewAll(data)
+          : window.LedgerSummaryData.viewMonth(data[targetMonth]);
+        window.LedgerSummaryView.render(view, targetMonth);
+        return;
       }
       const mData = data[targetMonth] || { income: { total: 0, items: [] }, fixed: { total: 0, items: [] }, variable: { total: 0, items: [] } };
 

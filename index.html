@@ -21,7 +21,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261220_ledger_nochart1">
+  <link rel="stylesheet" href="css/style.css?v=20261220_ledger_summary1">
   <link rel="stylesheet" href="css/animations.css?v=20260912_v152">
 
   <!-- Global Error Logger (스크립트 오류 실시간 화면 감지) -->
@@ -820,6 +820,7 @@
                 <span>+</span>
                 <span>신혼 가계부 등록</span>
               </button>
+              <button type="button" id="btn-open-ledger-summary-import" class="btn ledger-summary-import-btn">월별 자료 가져오기</button>
               <button type="button" id="btn-open-subscription-modal" class="btn btn-primary" style="display: none;">
                 <span>+</span>
                 <span>새 구독 추가</span>
@@ -843,6 +844,7 @@
           <!-- TAB 1: 💍 2026 신혼 가계부 (엑셀 분석 & 통계) -->
           <div id="ledger-tab-budget" style="display: flex; flex-direction: column; gap: 1.35rem;">
             <div class="ledger-month-tabs" id="ledger-month-selector-tabs" role="group" aria-label="가계부 조회 월">
+              <button type="button" class="l-m-tab" data-l-month="0" aria-pressed="false">전체</button>
               <button type="button" class="l-m-tab" data-l-month="1" aria-pressed="false">1월</button>
               <button type="button" class="l-m-tab" data-l-month="2" aria-pressed="false">2월</button>
               <button type="button" class="l-m-tab" data-l-month="3" aria-pressed="false">3월</button>
@@ -901,6 +903,8 @@
                     <span class="stat-row-val" id="stat-val-expense-etc">0원</span>
                   </div>
                 </div>
+                <div class="stat-card-row ledger-family-row"><span class="stat-row-label">가족용돈 합계</span><span class="stat-row-val" id="stat-val-family-total">—</span></div>
+                <small class="ledger-family-hint">지출에 포함된 금액</small>
               </div>
 
               <!-- [박스 3] N월 저축 -->
@@ -937,6 +941,22 @@
               </div>
             </div>
 
+            <div id="ledger-category-breakdown" class="ledger-category-breakdown" hidden>
+              <section class="ledger-category-panel">
+                <div class="ledger-category-panel-head"><h3>지출 분류별 금액</h3><span id="ledger-expense-count"></span></div>
+                <p>분류를 누르면 거래 내역이 열립니다.</p>
+                <div id="ledger-expense-categories"></div>
+              </section>
+              <section class="ledger-category-panel">
+                <div class="ledger-category-panel-head"><h3>수입 분류별 금액</h3><span id="ledger-income-count"></span></div>
+                <p>월급 탭과 거래 내역 기준</p>
+                <div id="ledger-income-categories"></div>
+              </section>
+            </div>
+            <section id="ledger-review" class="ledger-review" hidden>
+              <h3>확인할 내용</h3>
+              <ul id="ledger-review-list"></ul>
+            </section>
           </div>
 
           <!-- TAB 2: 🔄 구독 관리 (Subscription Hub) -->
@@ -1298,6 +1318,26 @@
   <!-- =========================================================================
        Modal: Ledger Excel Upload (가계부 엑셀 등록 모달)
        ========================================================================= -->
+  <div id="ledger-summary-import-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ledger-summary-import-title" style="display:none;">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="ledger-summary-import-title">월별 가계부 자료 가져오기</h3>
+        <button type="button" class="modal-close-btn" data-close-ledger-summary aria-label="닫기">✕</button>
+      </div>
+      <div class="ledger-import-content">
+        <p>분류·월급 탭이 있는 정리 파일과 월별 내역 파일을 함께 선택해 주세요. 저축은 월급 탭의 저축표만 사용합니다.</p>
+        <label class="form-label" for="ledger-summary-files">엑셀 파일</label>
+        <input id="ledger-summary-files" class="form-input" type="file" accept=".xlsx,.xls" multiple>
+        <div id="ledger-summary-preview" class="ledger-import-preview" role="status" aria-live="polite"></div>
+        <div class="ledger-import-actions">
+          <button type="button" class="btn" data-close-ledger-summary>취소</button>
+          <button type="button" class="btn" id="ledger-summary-read">파일 확인</button>
+          <button type="button" class="btn btn-primary" id="ledger-summary-apply" disabled>가계부에 반영</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="ledger-upload-modal" class="modal-overlay" role="dialog" aria-modal="true" style="display: none;">
     <div class="modal-card" style="max-width: 520px;">
       <div class="modal-header">
@@ -2888,7 +2928,9 @@
   <script src="js/sync/object-transport.js?v=20260927_objects2"></script>
   <script src="js/sync/manager.js?v=20261007_auth1"></script>
   <script src="js/list-order.js?v=20261220_ledger_below1"></script>
-  <script src="js/app.js?v=20261220_ledger_nochart1"></script>
+  <script src="js/features/ledger/summary-data.js?v=20261220_ledger_summary1"></script>
+  <script src="js/features/ledger/summary-view.js?v=20261220_ledger_summary1"></script>
+  <script src="js/app.js?v=20261220_ledger_summary1"></script>
   <script src="js/treasure.js?v=20260927_improvements1"></script>
 </body>
 </html>

@@ -8277,3 +8277,79 @@ body::after {
     flex-wrap: wrap;
   }
 }
+
+/* Household ledger category details and import */
+.ledger-summary-import-btn { color: var(--primary, #dc567c); border: 1px solid var(--border-color, #edc9d8); }
+.ledger-family-row {
+  border-top: 1px dashed var(--border-color, #edc9d8);
+  padding-top: .45rem;
+  margin-top: .1rem;
+}
+.ledger-family-row .stat-row-val { color: #e97822; }
+.ledger-family-hint { color: var(--text-muted, #718096); font-size: .67rem; }
+.ledger-category-breakdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, .95fr);
+  gap: 1rem;
+  align-items: start;
+}
+.ledger-category-breakdown[hidden], .ledger-review[hidden] { display: none; }
+.ledger-category-panel {
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  background: var(--bg-card, rgba(255,255,255,.94));
+  border: 1px solid var(--border-color, #f0e6ea);
+  border-radius: 16px;
+}
+.ledger-category-panel-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.ledger-category-panel-head h3, .ledger-review h3 { margin: 0; font-size: 1rem; }
+.ledger-category-panel-head span, .ledger-category-panel > p, .ledger-empty-categories {
+  color: var(--text-muted, #718096); font-size: .76rem;
+}
+.ledger-category-panel > p { margin: .25rem 0 .65rem; }
+.ledger-category { border-top: 1px solid var(--border-color, #f0e6ea); }
+.ledger-category-head {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .65rem 0; min-width: 0; list-style: none;
+}
+details.ledger-category > summary { cursor: pointer; border-radius: 8px; }
+details.ledger-category > summary::-webkit-details-marker { display: none; }
+details.ledger-category > summary:focus-visible { outline: 2px solid var(--primary, #dc567c); }
+.ledger-category-icon {
+  display: grid; place-items: center; flex: none;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: rgba(255,107,139,.12); font-size: 1.05rem;
+}
+.ledger-category-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ledger-category-name strong, .ledger-category-name small, .ledger-detail-info small { display: block; }
+.ledger-category-name strong, .ledger-category-amount { font-size: .86rem; font-weight: 750; }
+.ledger-category-name small, .ledger-detail-info small, .ledger-detail-date { color: var(--text-muted, #718096); font-size: .7rem; }
+.ledger-category-amount, .ledger-detail-amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ledger-category-arrow { color: var(--text-muted, #718096); }
+.ledger-category[open] .ledger-category-arrow { transform: rotate(180deg); }
+.ledger-category-detail {
+  padding: .7rem .8rem; margin: 0 0 .65rem;
+  border-radius: 10px; background: rgba(146,112,148,.08);
+}
+.ledger-detail-heading { font-size: .75rem; font-weight: 750; margin-bottom: .2rem; }
+.ledger-detail-line {
+  display: grid; grid-template-columns: 3rem minmax(0,1fr) auto;
+  gap: .4rem; align-items: start; padding: .4rem 0;
+  border-bottom: 1px solid var(--border-color, #f0e6ea);
+}
+.ledger-detail-info { min-width: 0; overflow-wrap: anywhere; font-size: .78rem; }
+.ledger-detail-amount { font-size: .78rem; font-weight: 700; }
+.ledger-detail-more { width: 100%; margin-top: .5rem; padding: .4rem; border: 1px solid var(--border-color, #edc9d8); border-radius: 8px; color: var(--primary, #dc567c); background: transparent; cursor: pointer; }
+.ledger-review {
+  padding: .8rem 1rem; border: 1px solid #ecd2a7; border-radius: 12px;
+  background: rgba(255,193,86,.09); color: var(--text-main, #53596c);
+}
+.ledger-review ul { margin: .35rem 0 0; padding-left: 1.2rem; font-size: .78rem; line-height: 1.65; }
+.ledger-import-content { display: flex; flex-direction: column; gap: .75rem; padding: 0 1.5rem 1.5rem; }
+.ledger-import-content p, .ledger-import-preview { color: var(--text-muted, #718096); font-size: .83rem; line-height: 1.55; }
+.ledger-import-preview { overflow-wrap: anywhere; }
+.ledger-import-actions { display: flex; justify-content: flex-end; gap: .4rem; flex-wrap: wrap; }
+.ledger-import-actions button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 850px) {
+  .ledger-category-breakdown { grid-template-columns: 1fr; }
+}
