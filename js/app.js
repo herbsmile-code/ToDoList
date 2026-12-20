@@ -3417,7 +3417,7 @@
       const monthStatus = document.getElementById('ledger-month-data-status');
       if (monthStatus) {
         monthStatus.textContent = availableMonths.includes(targetMonth) ? '' : availableMonths.length
-          ? `${targetMonth}월에는 저장된 내역이 없습니다. 내역이 있는 월: ${availableMonths.join(', ')}월. 아래 월 버튼으로 선택해 주세요.`
+          ? `${targetMonth}월에는 저장된 내역이 없습니다. 내역이 있는 월: ${availableMonths.join(', ')}월. 월 버튼으로 선택해 주세요.`
           : '동기화된 월별 가계부 내역이 아직 없습니다. PC의 저장 상태와 상단 동기화 상태를 확인해 주세요.';
         if (LocalSyncProtocol.clientKind() === 'mobile') monthStatus.textContent = '가계부 금액은 PC 웹 기준으로 자동 동기화됩니다. ' + monthStatus.textContent;
         monthStatus.hidden = !monthStatus.textContent;
@@ -3577,58 +3577,13 @@
 
       // Update Month Tabs
       document.querySelectorAll('.l-m-tab').forEach(tab => {
+        tab.setAttribute('aria-pressed', String(Number(tab.dataset.lMonth) === targetMonth));
         if (Number(tab.dataset.lMonth) === targetMonth) {
           tab.classList.add('active');
         } else {
           tab.classList.remove('active');
         }
       });
-
-      const breakdownTitle = document.getElementById('breakdown-month-title');
-      if (breakdownTitle) breakdownTitle.textContent = `2026년 ${targetMonth}월 신혼 가계부 상세 내역 (영호 & 진영) 💍`;
-
-      // Render 3-Column Breakdown Lists (A열 구분 & B열 항목 목록)
-      const listIncome = document.getElementById('list-items-income');
-      const listFixed = document.getElementById('list-items-fixed');
-      const listVariable = document.getElementById('list-items-variable');
-
-      const colTotalIncome = document.getElementById('col-total-income');
-      const colTotalFixed = document.getElementById('col-total-fixed');
-      const colTotalVariable = document.getElementById('col-total-variable');
-
-      if (colTotalIncome) colTotalIncome.textContent = formatKRW(incomeTotal);
-      if (colTotalFixed) colTotalFixed.textContent = formatKRW(fixedTotal);
-      if (colTotalVariable) colTotalVariable.textContent = formatKRW(variableTotal);
-
-      if (listIncome) {
-        const items = mData.income && mData.income.items ? mData.income.items : [];
-        listIncome.innerHTML = items.length ? items.map(it => `
-          <div class="ledger-item-row">
-            <span class="ledger-item-name">💵 ${escapeHTML(it.name)}</span>
-            <span class="ledger-item-amount" style="color: #10b981;">+${formatKRW(it.amount)}</span>
-          </div>
-        `).join('') : `<div style="text-align:center; padding: 1.25rem; color: var(--text-dim); font-size: 0.82rem;">${targetMonth}월 급여 내역이 아직 없어요 🌱</div>`;
-      }
-
-      if (listFixed) {
-        const items = mData.fixed && mData.fixed.items ? mData.fixed.items : [];
-        listFixed.innerHTML = items.length ? items.map(it => `
-          <div class="ledger-item-row">
-            <span class="ledger-item-name">📌 ${escapeHTML(it.name)}</span>
-            <span class="ledger-item-amount" style="color: #7048e8;">${formatKRW(it.amount)}</span>
-          </div>
-        `).join('') : `<div style="text-align:center; padding: 1.25rem; color: var(--text-dim); font-size: 0.82rem;">${targetMonth}월 고정지출(집세/공과금) 내역이 없어요 🌱</div>`;
-      }
-
-      if (listVariable) {
-        const items = mData.variable && mData.variable.items ? mData.variable.items : [];
-        listVariable.innerHTML = items.length ? items.map(it => `
-          <div class="ledger-item-row">
-            <span class="ledger-item-name">🛍️ ${escapeHTML(it.name)}</span>
-            <span class="ledger-item-amount" style="color: #ff6b8b;">${formatKRW(it.amount)}</span>
-          </div>
-        `).join('') : `<div style="text-align:center; padding: 1.25rem; color: var(--text-dim); font-size: 0.82rem;">${targetMonth}월 생활비(변동지출) 내역이 없어요 🌱</div>`;
-      }
 
       // Render Stored Ledger Files List
       const filesGrid = document.getElementById('ledger-files-grid');

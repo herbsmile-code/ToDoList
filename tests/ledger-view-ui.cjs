@@ -51,7 +51,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
           await page.setViewportSize({width, height: 900});
           for (const [id, amount] of Object.entries({'stat-val-income-total': '8,000,000원',
             'stat-val-expense-total': '775,000원', 'stat-val-savings-total': '1,000,000원',
-            'stat-val-remaining-total': '6,225,000원', 'col-total-fixed': '650,000원'})) {
+            'stat-val-remaining-total': '6,225,000원'})) {
             const el = page.locator('#' + id);
             assert.equal(await el.textContent(), amount, `${entry}/${theme}/${width}/${id} amount`);
             assert.equal(await el.isVisible(), true, `${entry}/${theme}/${width}/${id} visible`);
@@ -66,7 +66,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
               `${entry}/${theme}/${width}/${id} clipped: ${JSON.stringify(dimensions)}`);
           }
           assert.equal(await page.locator('.ledger-chart-card').isVisible(), width > 992);
-          assert.match(await page.locator('#list-items-variable').textContent(), /125,000원/);
+          assert.equal(await page.locator('.ledger-breakdown-card, #list-items-variable').count(), 0);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true,
             `${entry}/${theme}/${width} horizontal overflow`);
           cases++;

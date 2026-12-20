@@ -8,7 +8,7 @@ test('viewing synced September totals with July-only bank files does not recalcu
   h.store.selectedLedgerMonth = 9;
   h.context.UI.renderLedger();
   assert.equal(h.elements.get('stat-val-income-total').textContent, '8,000,000원');
-  assert.match(h.elements.get('list-items-income').innerHTML, /8,000,000원/);
+  assert.equal(h.elements.has('list-items-income'), false);
   assert.deepEqual(clone(h.store.honeymoonData), snapshot);
   assert.deepEqual([...h.values], before);
   assert.equal(h.writes.length, 0);
@@ -34,16 +34,16 @@ test('explicit bank recalculation updates July but preserves months absent from 
   assert.equal(h.values.get('ledgerBankStatements'), JSON.stringify(julyBank));
 });
 
-test('mobile with no bank raw data still renders synced totals and grouped items', () => {
+test('mobile with no bank raw data still renders synced totals', () => {
   const h = ledgerHarness();
   h.store.selectedLedgerMonth = 9;
   h.context.UI.renderLedger();
   for (const [id, amount] of Object.entries({'stat-val-income-total': '8,000,000원',
     'stat-val-expense-total': '775,000원', 'stat-val-savings-total': '1,000,000원',
-    'stat-val-remaining-total': '6,225,000원', 'col-total-fixed': '650,000원'})) {
+    'stat-val-remaining-total': '6,225,000원'})) {
     assert.equal(h.elements.get(id).textContent, amount);
   }
-  assert.match(h.elements.get('list-items-variable').innerHTML, /가짜 생활비/);
+  assert.equal(h.elements.has('list-items-variable'), false);
   assert.match(h.elements.get('bank-monthly-grid').innerHTML, /이 기기에는 은행 거래 원본이 없습니다/);
   assert.equal(h.writes.length, 0);
 });

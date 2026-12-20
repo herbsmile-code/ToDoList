@@ -3677,29 +3677,6 @@ body::after {
   font-weight: 800;
 }
 
-/* Monthly Detail Breakdown (3-Column Layout) */
-.ledger-breakdown-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.5rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  backdrop-filter: blur(12px);
-}
-
-.ledger-breakdown-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  border-bottom: 1px dashed var(--border-subtle);
-  padding-bottom: 0.85rem;
-}
-
 .ledger-month-tabs {
   display: flex;
   align-items: center;
@@ -3730,98 +3707,6 @@ body::after {
   box-shadow: 0 2px 8px var(--primary-glow);
 }
 
-.ledger-columns-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-}
-
-.ledger-col-box {
-  background: rgba(0, 0, 0, 0.015);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.ledger-col-box.col-income { border-top: 3px solid #10b981; }
-.ledger-col-box.col-fixed { border-top: 3px solid #7048e8; }
-.ledger-col-box.col-variable { border-top: 3px solid #ff6b8b; }
-
-.ledger-col-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px dashed var(--border-subtle);
-}
-
-.col-title {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.col-total {
-  font-size: 0.95rem;
-  font-weight: 800;
-}
-
-.col-income .col-total { color: #10b981; }
-.col-fixed .col-total { color: #7048e8; }
-.col-variable .col-total { color: #ff6b8b; }
-
-.ledger-items-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 215px; /* 5줄 기준 높이 고정 */
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: 4px;
-}
-
-.ledger-items-list::-webkit-scrollbar {
-  width: 5px;
-}
-.ledger-items-list::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.03);
-  border-radius: 99px;
-}
-.ledger-items-list::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.18);
-  border-radius: 99px;
-}
-.ledger-items-list::-webkit-scrollbar-thumb:hover {
-  background: var(--primary, #ff6b8b);
-}
-
-.ledger-item-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.82rem;
-  padding: 0.4rem 0.6rem;
-  background: var(--bg-card);
-  border-radius: 6px;
-  border: 1px solid var(--border-subtle);
-}
-
-.ledger-item-name {
-  color: var(--text-main);
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.ledger-item-amount {
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
 .ledger-month-data-status {
   margin: 0;
   color: var(--text-muted);
@@ -3829,7 +3714,7 @@ body::after {
   line-height: 1.6;
 }
 
-/* Mobile ledger: compact totals and a single readable detail list. */
+/* Mobile ledger: compact totals. */
 @media (max-width: 992px) {
   #ledger-tab-budget .ledger-chart-card {
     display: none;
@@ -3878,57 +3763,10 @@ body::after {
     font-variant-numeric: tabular-nums;
   }
 
-  #ledger-tab-budget,
-  #ledger-tab-budget .ledger-col-box {
+  #ledger-tab-budget {
     min-width: 0;
   }
 
-  #ledger-tab-budget .ledger-breakdown-card {
-    padding: .85rem;
-    box-shadow: none;
-    backdrop-filter: none;
-  }
-
-  #ledger-tab-budget .ledger-columns-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .75rem;
-  }
-
-  #ledger-tab-budget .ledger-col-box {
-    padding: .75rem;
-  }
-
-  #ledger-tab-budget .ledger-col-header {
-    flex-wrap: wrap;
-    gap: .5rem;
-  }
-
-  #ledger-tab-budget .ledger-items-list {
-    max-height: none;
-    overflow: visible;
-    padding-right: 0;
-  }
-
-  #ledger-tab-budget .ledger-item-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: .35rem;
-    min-width: 0;
-  }
-
-  #ledger-tab-budget .ledger-item-name,
-  #ledger-tab-budget .ledger-item-amount,
-  #ledger-tab-budget .col-total {
-    min-width: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  #ledger-tab-budget .ledger-item-amount {
-    text-align: right;
-    font-size: 1rem;
-    font-variant-numeric: tabular-nums;
-  }
 }
 
 #local-save-status {
