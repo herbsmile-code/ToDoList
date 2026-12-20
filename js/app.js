@@ -3524,57 +3524,6 @@
         }
       }
 
-      // Render 12-Month Dual-Bar Comparison Chart (월급 수입 vs 고정+변동 누적 지출)
-      const chartContainer = document.getElementById('ledger-bar-chart-container');
-      if (chartContainer) {
-        let maxVal = 6000000;
-        for (let m = 1; m <= 12; m++) {
-          if (data[m]) {
-            const exp = (data[m].fixed?.total || 0) + (data[m].variable?.total || 0);
-            const inc = data[m].income?.total || 0;
-            if (exp > maxVal) maxVal = exp;
-            if (inc > maxVal) maxVal = inc;
-          }
-        }
-
-        let barsHTML = '';
-        for (let m = 1; m <= 12; m++) {
-          const mObj = data[m] || { income: { total: 0 }, fixed: { total: 0 }, variable: { total: 0 } };
-          const inc = mObj.income?.total || 0;
-          const f = mObj.fixed?.total || 0;
-          const v = mObj.variable?.total || 0;
-          const totalExp = f + v;
-          const isCurrent = (m === targetMonth);
-
-          const incomeHeightPct = (maxVal > 0 && inc > 0) ? Math.max((inc / maxVal) * 100, 4) : 0;
-          const fixedHeightPct = (maxVal > 0 && f > 0) ? Math.max((f / maxVal) * 100, 4) : 0;
-          const varHeightPct = (maxVal > 0 && v > 0) ? Math.max((v / maxVal) * 100, 4) : 0;
-          const totalFormatted = totalExp > 0 ? (totalExp >= 10000 ? `${Math.round(totalExp / 10000)}만` : `${totalExp}원`) : '';
-
-          barsHTML += `
-            <div class="ledger-bar-col ${isCurrent ? 'is-current' : ''}" data-l-month="${m}" title="${m}월 수입: ${formatKRW(inc)} / 총지출: ${formatKRW(totalExp)} (고정 ${formatKRW(f)} + 변동 ${formatKRW(v)})">
-              ${totalFormatted ? `<span class="ledger-bar-amount">${totalFormatted}</span>` : ''}
-              <div class="ledger-bar-dual-tracks">
-                <!-- 🟢 월급(수입) 단독 막대 -->
-                <div class="ledger-bar-track track-income" title="수입: ${formatKRW(inc)}">
-                  <div class="ledger-bar-segment-income" style="height: ${incomeHeightPct}%;"></div>
-                </div>
-                <!-- 🟣 고정 + 🌸 변동 지출 누적 스택 막대 -->
-                <div class="ledger-bar-track track-expense" title="지출: ${formatKRW(totalExp)} (고정 ${formatKRW(f)} + 변동 ${formatKRW(v)})">
-                  <!-- 위: 변동지출 -->
-                  <div class="ledger-bar-segment-variable" style="height: ${varHeightPct}%;"></div>
-                  <!-- 아래: 고정지출 -->
-                  <div class="ledger-bar-segment-fixed" style="height: ${fixedHeightPct}%;"></div>
-                </div>
-              </div>
-              <span class="ledger-bar-label">${m}월</span>
-            </div>
-          `;
-        }
-
-        chartContainer.innerHTML = barsHTML;
-      }
-
       // Update Month Tabs
       document.querySelectorAll('.l-m-tab').forEach(tab => {
         tab.setAttribute('aria-pressed', String(Number(tab.dataset.lMonth) === targetMonth));
@@ -8868,14 +8817,6 @@
       if (lMonthTab && lMonthTab.dataset.lMonth) {
         UI.ledgerMonthInitialized = true;
         store.selectedLedgerMonth = Number(lMonthTab.dataset.lMonth);
-        UI.renderLedger();
-      }
-
-      // Ledger Bar Column Click
-      const lBarCol = e.target.closest('.ledger-bar-col');
-      if (lBarCol && lBarCol.dataset.lMonth) {
-        UI.ledgerMonthInitialized = true;
-        store.selectedLedgerMonth = Number(lBarCol.dataset.lMonth);
         UI.renderLedger();
       }
 

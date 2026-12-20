@@ -14,7 +14,7 @@ const bankCode = section('  const BANK_RULES_KEY', '  // PDF 텍스트 추출') 
   section('  function syncBankToHoneymoonData()', '  // 전체 월 엑셀 내보내기 헬퍼');
 const viewCode = 'Object.assign(UI, {' + section('    getLedgerAvailableMonths(data)', '    renderSubscriptions()') + '});';
 const bindCode = section('  function bindBankAnalyzerEvents()', '  // 8. Event Handlers & Initializers');
-const monthClickCode = section('      // Ledger Month Tab Click', '      // Ledger Bar Column Click');
+const monthClickCode = section('      // Ledger Month Tab Click', '      // Cloud Sync Button Click Delegation');
 const data = {
   7: {hasData: true, income: {total: 1000, items: [{name: '가짜 7월 급여', amount: 1000}]},
     fixed: {total: 0, items: []}, variable: {total: 0, items: []}},

@@ -65,9 +65,9 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
             assert.ok(dimensions.left >= -1 && dimensions.right <= dimensions.width + 1 && dimensions.textInside,
               `${entry}/${theme}/${width}/${id} clipped: ${JSON.stringify(dimensions)}`);
           }
-          assert.equal(await page.locator('.ledger-chart-card').isVisible(), width > 992);
+          assert.equal(await page.locator('.ledger-chart-card, #ledger-bar-chart-container, .ledger-bar-col').count(), 0);
           assert.equal(await page.locator('.ledger-breakdown-card, #list-items-variable, #stored-ledger-files-section, #bank-analyzer-section, #bank-monthly-grid').count(), 0);
-          assert.equal(await page.locator('#ledger-tab-budget').evaluate(el => el.lastElementChild.classList.contains('ledger-chart-card')), true);
+          assert.equal(await page.locator('#ledger-tab-budget').evaluate(el => el.lastElementChild.classList.contains('ledger-stats-banner')), true);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true,
             `${entry}/${theme}/${width} horizontal overflow`);
           cases++;
