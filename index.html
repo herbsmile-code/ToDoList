@@ -956,68 +956,6 @@
               </div>
             </div>
 
-            <!-- Stored Ledger Files Section (사용자 요청으로 숨김) -->
-            <div id="stored-ledger-files-section" style="display: none;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-                <h3 style="font-size: 1rem; font-weight: 800; color: var(--text-main); margin: 0;">📁 보관된 신혼 가계부 파일 목록</h3>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">총 <strong id="ledger-files-count" style="color: var(--primary);">0</strong>개 보관 중</span>
-              </div>
-
-              <div class="files-grid" id="ledger-files-grid">
-                <!-- Dynamically populated stored ledger excel files -->
-              </div>
-
-              <div id="ledger-empty-state" class="empty-state" style="display: none; padding: 2rem 1rem;">
-                <div class="empty-state-icon">💰</div>
-                <h3>보관된 가계부 엑셀 파일이 없어요</h3>
-                <p>매월 작성하시는 신혼 가계부 엑셀 파일을 업로드해 두면 언제든 다운로드하고 월별 지출을 비교할 수 있어요 ✨</p>
-              </div>
-            </div>
-
-            <!-- =====================================================
-                 [NEW] 거래내역서 자동 분류 섹션 (Bank Statement Analyzer)
-                 ===================================================== -->
-            <div id="bank-analyzer-section" style="margin-top: 1.5rem;">
-              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; padding-top:1rem; border-top: 1.5px solid var(--border-light, #f0e6ea);">
-                <span style="font-size:1.1rem;">📄</span>
-                <h3 style="font-size:1rem; font-weight:800; color:var(--text-main); margin:0;">거래내역서 자동 분류</h3>
-                <span style="font-size:0.78rem; color:var(--text-muted); margin-left:auto;">국민 · 신한 · 우리은행 PDF · HTML · 엑셀 지원</span>
-              </div>
-
-              <!-- 처리 상태 메시지 -->
-              <div id="bank-process-status" style="display:none; padding:0.75rem 1rem; border-radius:12px; font-size:0.84rem; font-weight:600; margin-bottom:1rem;"></div>
-
-
-              <!-- 월별 거래내역 카드 그리드 -->
-              <div id="bank-monthly-grid" style="display:flex; flex-direction:column; gap:1rem;">
-                <!-- JS로 동적 생성: 각 월별 카드 -->
-              </div>
-
-              <!-- 매칭 룰 현황 배너 -->
-              <div id="bank-rules-banner" style="display:none; background:rgba(112,72,232,0.07); border:1px solid rgba(112,72,232,0.18); border-radius:12px; padding:0.7rem 1rem; margin-top:0.75rem; font-size:0.82rem; color:#7048e8; display:flex; align-items:center; gap:0.5rem;">
-                <span>📚</span>
-                <span id="bank-rules-banner-text">저장된 분류 규칙 0개</span>
-                <button type="button" id="btn-bank-rules-manage" style="margin-left:auto; font-size:0.75rem; padding:0.25rem 0.7rem; border-radius:8px; border:1px solid rgba(112,72,232,0.3); background:transparent; color:#7048e8; cursor:pointer;">규칙 관리</button>
-              </div>
-
-              <!-- 분류 규칙 관리 패널 (접힘/펼침) -->
-              <div id="bank-rules-panel" style="display:none; margin-top:1rem; background:rgba(0,0,0,0.02); border-radius:14px; padding:1.1rem; border:1px solid var(--border-light,#f0e6ea);">
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-                  <div style="display:flex; align-items:center; gap:0.6rem;">
-                    <h4 style="margin:0; font-size:0.92rem; font-weight:800;">📚 저장된 항목 분류 규칙 편집</h4>
-                    <span style="font-size:0.75rem; color:var(--text-muted);">(편집 후 저장 시 최우선 반영)</span>
-                  </div>
-                  <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                    <input type="text" id="bank-rules-search-input" placeholder="🔍 규칙 검색..." oninput="window.bankFilterRules && window.bankFilterRules(this.value)" style="font-size:0.75rem; padding:0.28rem 0.6rem; border-radius:8px; border:1px solid #cbd5e1; width:125px; outline:none; background:#fff; color:var(--text-main);">
-                    <button type="button" onclick="window.bankAddNewRuleRow && window.bankAddNewRuleRow()" style="font-size:0.75rem; font-weight:700; padding:0.32rem 0.65rem; border-radius:8px; border:1px solid #7048e8; background:rgba(112,72,232,0.08); color:#7048e8; cursor:pointer;">+ 규칙 추가</button>
-                    <button type="button" onclick="window.bankSaveEditedRules && window.bankSaveEditedRules()" style="font-size:0.76rem; font-weight:800; padding:0.35rem 0.85rem; border-radius:8px; border:none; background:linear-gradient(135deg,#7048e8,#5f3dc4); color:#fff; cursor:pointer; box-shadow:0 2px 8px rgba(112,72,232,0.3);">💾 편집사항 저장하기</button>
-                    <button type="button" id="btn-bank-rules-close" style="font-size:0.78rem; color:var(--text-muted); border:none; background:none; cursor:pointer; margin-left:0.3rem;">닫기 ✕</button>
-                  </div>
-                </div>
-                <div id="bank-rules-list" style="display:flex; flex-direction:column; gap:0.45rem; height:360px; min-height:360px; overflow-y:auto; padding-right:4px;"></div>
-                <div id="bank-rules-empty" style="color:var(--text-muted); font-size:0.82rem; text-align:center; padding:1.5rem;">아직 저장된 분류 규칙이 없어요.<br>우측 상단의 <strong>[+ 규칙 추가]</strong> 또는 엑셀 업로드 시 자동으로 학습됩니다 📖</div>
-              </div>
-            </div>
           </div>
 
           <!-- TAB 2: 🔄 구독 관리 (Subscription Hub) -->
@@ -2968,8 +2906,8 @@
   <script src="js/sync/protocol.js?v=20260927_objects1"></script>
   <script src="js/sync/object-transport.js?v=20260927_objects2"></script>
   <script src="js/sync/manager.js?v=20261007_auth1"></script>
-  <script src="js/list-order.js?v=20260927_order1"></script>
-  <script src="js/app.js?v=20261220_ledger_detail1"></script>
+  <script src="js/list-order.js?v=20261220_ledger_below1"></script>
+  <script src="js/app.js?v=20261220_ledger_below1"></script>
   <script src="js/treasure.js?v=20260927_improvements1"></script>
 </body>
 </html>

@@ -179,8 +179,7 @@
     ['hobbyNotes','renderHobby','hobby-notes-grid-container','.hobby-note-card','data-hobby-note-id'],
     ['vacations','renderVacation','vacation-history-list','.vacation-item-card','data-vacation-id'],
     ['subscriptions','renderSubscriptions','subscriptions-grid','.subscription-card','data-sub-id'],
-    ['projects','renderProject','project-tabs-container','.project-tab-pill','data-id',true],
-    ['ledgerFiles','renderLedger','ledger-files-grid','.file-card','data-ledger-id']
+    ['projects','renderProject','project-tabs-container','.project-tab-pill','data-id',true]
   ];
   function install(UI,store) {
     for(const [field,method,rootId,selector,idAttribute,tabItems] of configs) {

@@ -44,7 +44,7 @@ test('mobile with no bank raw data still renders synced totals', () => {
     assert.equal(h.elements.get(id).textContent, amount);
   }
   assert.equal(h.elements.has('list-items-variable'), false);
-  assert.match(h.elements.get('bank-monthly-grid').innerHTML, /이 기기에는 은행 거래 원본이 없습니다/);
+  assert.equal(h.elements.has('bank-monthly-grid'), false);
   assert.equal(h.writes.length, 0);
 });
 

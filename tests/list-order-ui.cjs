@@ -30,7 +30,6 @@ const configs=[
   ['vacations','vacation','#vacation-history-list','.vacation-item-card','data-vacation-id'],
   ['subscriptions','ledger','#subscriptions-grid','.subscription-card','data-sub-id'],
   ['projects','project','#project-tabs-container','.project-tab-pill','data-id'],
-  ['ledgerFiles','ledger','#ledger-files-grid','.file-card','data-ledger-id'],
   ['treasures',null,'#tr-grid-container','.tr-item-card','data-id']
 ];
 async function show(page,filter,field){
@@ -39,8 +38,6 @@ async function show(page,filter,field){
     store.activeFilter=filter;store.activeLedgerSubtab=field==='subscriptions'?'subscriptions':'budget';
     store.activeHealthFolder=store.activeHobbyFolder=store.activeSiteFolder='all';
     store.selectedVacationMonth=store.selectedVacationYear='all';UI.renderTasks();
-    // This legacy section is intentionally hidden in the product; expose only in the fixture.
-    if(field==='ledgerFiles')document.getElementById('stored-ledger-files-section').style.display='block';
   },{filter,field});
 }
 const readOrder=(page,field)=>page.evaluate(field=>store[field].map(x=>x.id),field);

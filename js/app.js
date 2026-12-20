@@ -3585,56 +3585,6 @@
         }
       });
 
-      // Render Stored Ledger Files List
-      const filesGrid = document.getElementById('ledger-files-grid');
-      const emptyState = document.getElementById('ledger-empty-state');
-      const filesCountEl = document.getElementById('ledger-files-count');
-
-      if (filesCountEl) filesCountEl.textContent = store.ledgerFiles.length;
-
-      if (filesGrid) {
-        if (store.ledgerFiles.length === 0) {
-          filesGrid.innerHTML = '';
-          if (emptyState) emptyState.style.display = 'flex';
-        } else {
-          if (emptyState) emptyState.style.display = 'none';
-          filesGrid.innerHTML = window.ListOrder.sort('ledgerFiles', store.ledgerFiles).map(file => {
-            const dateStr = new Date(file.createdAt).toLocaleDateString('ko-KR', {
-              month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-            });
-
-            return `
-              <div class="file-card" data-ledger-id="${file.id}">
-                <div class="file-card-top">
-                  <div class="file-type-badge" style="background: rgba(255, 107, 139, 0.12); color: var(--primary);">💍 📊</div>
-                  <div class="file-meta">
-                    <div class="file-name" title="${escapeHTML(file.name)}">${escapeHTML(file.name)}</div>
-                    <div class="file-submeta">
-                      <span>${this.formatBytes(file.size)}</span> • <span>${dateStr}</span>
-                    </div>
-                  </div>
-                </div>
-
-                ${file.note ? `<div class="file-note-box">💬 ${escapeHTML(file.note)}</div>` : ''}
-
-                <div class="file-card-actions">
-                  <button type="button" class="btn-file-download" data-action="download-ledger" data-ledger-id="${file.id}">
-                    📥 엑셀 다운로드
-                  </button>
-                  <button type="button" class="task-action-btn delete-btn" data-action="delete-ledger" data-ledger-id="${file.id}" title="가계부 파일 삭제">
-                    🗑️
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      // 은행 거래내역/신혼 가계부 월별 대시보드 동기화 렌더링
-      if (typeof window.bankRenderMonthlyDashboard === 'function') {
-        try { window.bankRenderMonthlyDashboard(); } catch (err) { console.warn('bankRenderMonthlyDashboard error:', err); }
-      }
     },
 
     // =======================================================================
